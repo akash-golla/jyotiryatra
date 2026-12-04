@@ -120,10 +120,3 @@ export const jyotirlingas = [
     coords: [20.024, 75.169],
   },
 ];
-
-export const startingStations = [
-  { name: "Secunderabad Junction", code: "SC", coords: [17.434, 78.501] },
-  { name: "Hyderabad Deccan (Nampally)", code: "HYB", coords: [17.385, 78.468] },
-  { name: "Kacheguda", code: "KCG", coords: [17.392, 78.501] },
-  { name: "Charlapalli", code: "CHZ", coords: [17.444, 78.599] },
-];

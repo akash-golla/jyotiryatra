@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, BadgeCheck, Compass, Heart, ShieldCheck, Sparkles } from "lucide-react";
 import Footer from "./components/Footer.jsx";
 import HeroSection from "./components/HeroSection.jsx";
@@ -9,7 +9,8 @@ import TempleHero from "./components/TempleHero.jsx";
 import TempleStory from "./components/TempleStory.jsx";
 import TransportModeSelector from "./components/TransportModeSelector.jsx";
 import TransportTimeline from "./components/TransportTimeline.jsx";
-import { jyotirlingas, startingStations } from "./data/jyotirlingas.js";
+import StartingLocationInput from "./components/StartingLocationInput.jsx";
+import { jyotirlingas } from "./data/jyotirlingas.js";
 import { transportInfo } from "./data/transportInfo.js";
 import { useTempleImages } from "./hooks/useTempleImages.js";
 
@@ -19,8 +20,7 @@ function readRoute() {
   const temple = jyotirlingas.find((item) => item.slug === slug);
   return {
     temple: temple ? { ...temple, ...transportInfo[temple.slug] } : null,
-    station: url.searchParams.get("station") || "SC",
-    customStation: url.searchParams.get("origin") || url.searchParams.get("customStation") || "",
+    origin: url.searchParams.get("origin") || "",
     mode: url.searchParams.get("mode") || "train",
   };
 }
@@ -28,8 +28,7 @@ function readRoute() {
 export default function App() {
   const route = readRoute();
   const [selectedTemple, setSelectedTemple] = useState(route.temple);
-  const [station, setStation] = useState(route.station);
-  const [customStation, setCustomStation] = useState(route.customStation);
+  const [origin, setOrigin] = useState(route.origin);
   const [mode, setMode] = useState(["train", "bus", "flight", "car"].includes(route.mode) ? route.mode : "train");
   const images = useTempleImages();
 
@@ -37,8 +36,7 @@ export default function App() {
     const handlePopState = () => {
       const next = readRoute();
       setSelectedTemple(next.temple);
-      setStation(next.station);
-      setCustomStation(next.customStation);
+      setOrigin(next.origin);
       setMode(["train", "bus", "flight", "car"].includes(next.mode) ? next.mode : "train");
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
@@ -46,18 +44,8 @@ export default function App() {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  const startingStation = useMemo(() => {
-    if (station === "other") return customStation.trim() || "your chosen starting point";
-    return startingStations.find((item) => item.code === station)?.name ?? "Secunderabad Junction";
-  }, [station, customStation]);
-
   const chooseTemple = (temple) => {
-    if (station === "other" && !customStation.trim()) {
-      document.querySelector(".station-input-wrap input")?.focus();
-      return;
-    }
-    const params = new URLSearchParams({ temple: temple.slug, station, mode });
-    if (station === "other") params.set("origin", customStation.trim());
+    const params = new URLSearchParams({ temple: temple.slug, mode });
     window.history.pushState({}, "", `?${params.toString()}`);
     setSelectedTemple({ ...temple, ...transportInfo[temple.slug] });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -73,6 +61,18 @@ export default function App() {
     setMode(nextMode);
     const params = new URLSearchParams(window.location.search);
     params.set("mode", nextMode);
+    params.delete("station");
+    params.delete("customStation");
+    window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}`);
+  };
+
+  const changeOrigin = (value) => {
+    setOrigin(value);
+    const params = new URLSearchParams(window.location.search);
+    if (value.trim()) params.set("origin", value.trim());
+    else params.delete("origin");
+    params.delete("station");
+    params.delete("customStation");
     window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}`);
   };
 
@@ -80,15 +80,16 @@ export default function App() {
     <>
       <header className="detail-nav shell">
         <a className="brand" href="/" onClick={(event) => { event.preventDefault(); backToExplore(); }}><span className="brand-mark">ॐ</span><span>jyotirlinga<span className="brand-dot">.</span></span></a>
-        <span className="detail-origin"><span className="origin-dot" /> Starting from <strong>{startingStation}</strong></span>
+        <span className="detail-origin">Travel guide</span>
         <button className="detail-back" onClick={backToExplore}>All temples <ArrowRight size={15} /></button>
       </header>
       <TempleHero temple={selectedTemple} image={images[selectedTemple.slug]} onBack={backToExplore} />
       <main className="details-main shell">
+        <StartingLocationInput value={origin} onChange={changeOrigin} />
         <TransportModeSelector mode={mode} onChange={changeMode} />
-        <ModeJourney temple={selectedTemple} mode={mode} startingStation={startingStation} />
-        <TransportTimeline temple={selectedTemple} startingStation={startingStation} mode={mode} />
-        <JourneyMap temple={selectedTemple} stationCode={station} customStation={customStation} mode={mode} />
+        <ModeJourney temple={selectedTemple} mode={mode} origin={origin.trim()} />
+        <TransportTimeline temple={selectedTemple} origin={origin.trim()} mode={mode} />
+        <JourneyMap temple={selectedTemple} origin={origin.trim()} mode={mode} />
         <TempleStory temple={selectedTemple} />
       </main>
       <Footer />
@@ -96,10 +97,6 @@ export default function App() {
   ) : (
     <>
       <HeroSection
-        station={station}
-        setStation={setStation}
-        customStation={customStation}
-        setCustomStation={setCustomStation}
         image={images.somnath}
         onExplore={() => document.getElementById("explore")?.scrollIntoView({ behavior: "smooth" })}
       />
@@ -108,10 +105,10 @@ export default function App() {
           <div className="section-heading explore-heading">
             <p className="eyebrow"><span /> TWELVE SACRED DESTINATIONS</p>
             <h2>Find the place<br />that calls to you.</h2>
-            <p>Each Jyotirlinga has its own story. Choose a temple to explore a thoughtful route by rail and road.</p>
+            <p>Each Jyotirlinga has its own story. Choose a temple to plan your journey by rail, road or air.</p>
           </div>
           <JyotirlingaGrid images={images} onSelect={chooseTemple} />
-          <div className="explore-footnote"><Sparkles size={16} /><span>Your starting station: <strong>{startingStation}</strong></span><span>Choose any temple to see the journey</span></div>
+            <div className="explore-footnote"><Sparkles size={16} /><span>Choose a temple to plan your journey from a location you provide</span></div>
         </section>
         <section className="why-section" id="journey">
           <div className="why-inner shell">
