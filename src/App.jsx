@@ -97,7 +97,6 @@ export default function App() {
   ) : (
     <>
       <HeroSection
-        image={images.somnath}
         onExplore={() => document.getElementById("explore")?.scrollIntoView({ behavior: "smooth" })}
       />
       <main>

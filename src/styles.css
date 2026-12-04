@@ -25,7 +25,7 @@ a { color: inherit; text-decoration: none; }
 .hero { position: relative; min-height: 630px; height: min(84vh, 760px); color: white; isolation: isolate; display: flex; flex-direction: column; }
 .hero-image, .hero-overlay { position: absolute; inset: 0; z-index: -1; }
 .hero-image {
-  background: #44372c url("https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=2400&q=88") center 48% / cover no-repeat;
+  background: #44372c url("https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Kedarnath_Temple_in_Rainy_season.jpg/1920px-Kedarnath_Temple_in_Rainy_season.jpg") center 47% / cover no-repeat;
 }
 .hero-overlay { background: linear-gradient(90deg, rgba(22, 21, 19, .78) 0%, rgba(32, 27, 24, .54) 48%, rgba(28, 25, 23, .16) 100%), linear-gradient(0deg, rgba(24, 20, 17, .45), transparent 46%); }
 .navbar { height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.2); }
