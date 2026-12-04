@@ -1,4 +1,5 @@
 import { ArrowDown } from "lucide-react";
+import BrandEmblem from "./BrandEmblem.jsx";
 
 export default function HeroSection({ image, onExplore }) {
   return (
@@ -7,12 +8,11 @@ export default function HeroSection({ image, onExplore }) {
       <div className="hero-overlay" />
       <nav className="navbar shell">
         <a className="brand" href="#home" aria-label="Jyotirlinga home">
-          <span className="brand-mark">ॐ</span>
+          <BrandEmblem />
           <span>jyotirlinga<span className="brand-dot">.</span></span>
         </a>
         <div className="nav-links">
           <a href="#explore">Explore</a>
-          <a href="#journey">The journey</a>
           <a href="#about">About</a>
         </div>
         <a className="nav-cta" href="#explore">Plan your pilgrimage <span>↗</span></a>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#211D19"/>
+  <circle cx="32" cy="32" r="27" stroke="#C99843" stroke-width="1.2"/>
+  <text x="32" y="44" fill="#E8C36F" text-anchor="middle" font-family="'Noto Sans Devanagari','Mangal',serif" font-size="39" font-weight="600">ॐ</text>
+  <path d="M42 20c-4-3-10-3-14 0-3 2-4 6-2 8 2 3 6 3 10 5 4 1 7 3 7 6 0 4-5 7-10 7-4 0-7-1-9-4" stroke="#FFF0C3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 13h18M25 16h14M27 19h10" stroke="#DDB65F" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M32 9c-2 2-2 4 0 6 2-2 2-4 0-6Z" fill="#C64B3F"/>
+</svg>

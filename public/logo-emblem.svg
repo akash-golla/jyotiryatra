@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="48" y1="38" x2="191" y2="204" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1C7"/>
+      <stop offset=".24" stop-color="#E9C36F"/>
+      <stop offset=".55" stop-color="#B77A25"/>
+      <stop offset=".78" stop-color="#F5D98E"/>
+      <stop offset="1" stop-color="#A5661F"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="80" y1="70" x2="165" y2="177" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF2CD"/>
+      <stop offset=".52" stop-color="#D6A94E"/>
+      <stop offset="1" stop-color="#F5D78C"/>
+    </linearGradient>
+    <filter id="softGlow" x="35" y="25" width="170" height="195" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <path d="M66 197C42 177 30 149 32 119 35 74 67 42 110 33" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M125 31c43 2 76 31 84 70 7 31-4 64-26 84" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M72 207c30 17 70 18 101 2" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+  <path d="M43 69c5-8 11-15 18-21M183 181c5-6 9-13 12-20" stroke="#FFF0C3" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+
+  <g filter="url(#softGlow)">
+    <text x="119" y="157" fill="url(#gold)" stroke="#F8D989" stroke-width=".6" paint-order="stroke" text-anchor="middle" font-family="'Noto Sans Devanagari','Mangal',serif" font-size="118" font-weight="600">ॐ</text>
+    <path d="M157 79c-12-10-34-12-49-5-13 6-20 18-15 29 5 12 23 16 42 21 18 5 33 11 33 25 0 17-21 29-44 29-17 0-31-6-40-16" stroke="url(#goldLine)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M157 79c-12-10-34-12-49-5-13 6-20 18-15 29 5 12 23 16 42 21 18 5 33 11 33 25 0 17-21 29-44 29-17 0-31-6-40-16" stroke="#FFF0C3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+  </g>
+
+  <g stroke="url(#gold)" stroke-linecap="round">
+    <path d="M91 46h58" stroke-width="3"/>
+    <path d="M96 53h48" stroke-width="2.4"/>
+    <path d="M101 60h38" stroke-width="1.8"/>
+  </g>
+  <path d="M120 32c-4 5-4 10 0 14 4-4 4-9 0-14Z" fill="#B63D32" stroke="#E88069" stroke-width="1"/>
+  <circle cx="120" cy="31" r="2" fill="#D15B49"/>
+
+  <g stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 197c-11-8-21-9-29-4 9 2 16 7 21 14" stroke-width="1.8"/>
+    <path d="M120 197c11-8 21-9 29-4-9 2-16 7-21 14" stroke-width="1.8"/>
+    <path d="M120 194c-4 5-6 10-6 15h12c0-5-2-10-6-15Z" stroke-width="1.8"/>
+    <path d="M95 207h50" stroke-width="1.5"/>
+  </g>
+  <circle cx="120" cy="208" r="1.7" fill="#E9C36F"/>
+</svg>

@@ -4,10 +4,10 @@ import JyotirlingaCard from "./JyotirlingaCard.jsx";
 export default function JyotirlingaGrid({ images, onSelect }) {
   return (
     <div className="temple-grid">
-      {jyotirlingas.map((temple, index) => (
+      {jyotirlingas.map((temple) => (
         <JyotirlingaCard
           key={temple.slug}
-          temple={{ ...temple, number: index + 1 }}
+          temple={temple}
           image={images[temple.slug]}
           onSelect={onSelect}
         />

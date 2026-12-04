@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, BadgeCheck, Compass, Heart, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Footer from "./components/Footer.jsx";
 import HeroSection from "./components/HeroSection.jsx";
 import JourneyMap from "./components/JourneyMap.jsx";
@@ -10,6 +10,7 @@ import TempleStory from "./components/TempleStory.jsx";
 import TransportModeSelector from "./components/TransportModeSelector.jsx";
 import TransportTimeline from "./components/TransportTimeline.jsx";
 import StartingLocationInput from "./components/StartingLocationInput.jsx";
+import BrandEmblem from "./components/BrandEmblem.jsx";
 import { jyotirlingas } from "./data/jyotirlingas.js";
 import { transportInfo } from "./data/transportInfo.js";
 import { useTempleImages } from "./hooks/useTempleImages.js";
@@ -79,7 +80,7 @@ export default function App() {
   return selectedTemple ? (
     <>
       <header className="detail-nav shell">
-        <a className="brand" href="/" onClick={(event) => { event.preventDefault(); backToExplore(); }}><span className="brand-mark">ॐ</span><span>jyotirlinga<span className="brand-dot">.</span></span></a>
+        <a className="brand" href="/" onClick={(event) => { event.preventDefault(); backToExplore(); }}><BrandEmblem /><span>jyotirlinga<span className="brand-dot">.</span></span></a>
         <span className="detail-origin">Travel guide</span>
         <button className="detail-back" onClick={backToExplore}>All temples <ArrowRight size={15} /></button>
       </header>
@@ -103,36 +104,9 @@ export default function App() {
         <section className="explore-section shell" id="explore">
           <div className="section-heading explore-heading">
             <p className="eyebrow"><span /> TWELVE SACRED DESTINATIONS</p>
-            <h2>Find the place<br />that calls to you.</h2>
-            <p>Each Jyotirlinga has its own story. Choose a temple to plan your journey by rail, road or air.</p>
+            <h2>Explore the Jyotirlingas</h2>
           </div>
           <JyotirlingaGrid images={images} onSelect={chooseTemple} />
-            <div className="explore-footnote"><Sparkles size={16} /><span>Choose a temple to plan your journey from a location you provide</span></div>
-        </section>
-        <section className="why-section" id="journey">
-          <div className="why-inner shell">
-            <div className="why-copy">
-              <p className="eyebrow"><span /> MORE THAN A DESTINATION</p>
-              <h2>A pilgrimage is personal.<br /><em>Planning can be simpler.</em></h2>
-              <p>From the first railway connection to the last mile, find the practical details that help you travel with more confidence and less guesswork.</p>
-            </div>
-            <div className="benefit-grid">
-              <article><span><Compass size={20} /></span><h3>Clear onward routes</h3><p>Know the closest railheads, alternatives and local transport before you set out.</p></article>
-              <article><span><ShieldCheck size={20} /></span><h3>Honest information</h3><p>Indicative distances are labelled, and unverified train schedules are never invented.</p></article>
-              <article><span><Heart size={20} /></span><h3>Made for every pilgrim</h3><p>Simple, step-by-step guidance designed to make the journey easier to follow.</p></article>
-              <article><span><BadgeCheck size={20} /></span><h3>Check before travel</h3><p>Use official sources to confirm train schedules, temple access and local arrangements.</p></article>
-            </div>
-          </div>
-        </section>
-        <section className="planning-section shell">
-          <div>
-            <p className="eyebrow"><span /> A NOTE ON RAIL TRAVEL</p>
-            <h2>Plan with care.<br /><em>Travel with faith.</em></h2>
-          </div>
-          <div className="planning-note">
-            <p>Transport schedules and local arrangements are not connected in this guide. Confirm services and access arrangements with official providers before travelling.</p>
-            <a href="https://www.indianrail.gov.in/" target="_blank" rel="noreferrer">Check official railway information <ArrowRight size={16} /></a>
-          </div>
         </section>
       </main>
       <Footer />
